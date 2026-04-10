@@ -48,6 +48,12 @@
 				"label": "Imbuements Cost",
 				"icon": "💎",
 				"route": "/calculators/imbuements"
+			},
+			{
+				"id": "charms-optimizer",
+				"label": "Charms Optimizer",
+				"icon": "🔮",
+				"route": "/calculators/charms"
 			}
 		]
 	},

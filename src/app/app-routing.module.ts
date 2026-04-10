@@ -51,6 +51,13 @@ const routes: Routes = [
 			),
 	},
 	{
+		path: 'boss-signup',
+		loadChildren: () =>
+			import('../../../../projects/boss-signup/src/app/app.module').then(
+				(m) => m.AppModule,
+			),
+	},
+	{
 		path: 'about',
 		loadChildren: () =>
 			import('./components/about/about.module').then(

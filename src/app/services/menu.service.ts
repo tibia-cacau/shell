@@ -58,6 +58,12 @@ export class MenuService {
 					icon: '✨',
 					route: '/calculators/imbuements',
 				},
+				{
+					id: 'charms-optimizer',
+					label: 'Charms Optimizer',
+					icon: '🔮',
+					route: '/calculators/charms',
+				},
 			],
 		},
 		{
@@ -91,6 +97,12 @@ export class MenuService {
 					route: '/weekly-tasks/session-analyser',
 				},
 			],
+		},
+		{
+			id: 'boss-signup',
+			label: 'Lista de Bosses',
+			icon: '💀',
+			route: '/boss-signup',
 		},
 		{
 			id: 'about',
