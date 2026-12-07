@@ -2,6 +2,12 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // The host's nginx does not redirect http -> https (and ignores .htaccess): do it here.
+      if (location.protocol === 'http:' && location.hostname.endsWith('tibiacacau.com.br')) {
+        location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+      }
+    </script>
     <title>Tibia Cacau - Ferramentas</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

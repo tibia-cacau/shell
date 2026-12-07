@@ -58,6 +58,20 @@ const routes: Routes = [
 			),
 	},
 	{
+		path: 'wheel-optimizer',
+		loadChildren: () =>
+			import('../../../../projects/wheel-optimizer/src/app/app.module').then(
+				(m) => m.AppModule,
+			),
+	},
+	{
+		path: 'ai-assistant',
+		loadChildren: () =>
+			import('./components/ai-assistant/ai-assistant.module').then(
+				(m) => m.AiAssistantModule,
+			),
+	},
+	{
 		path: 'about',
 		loadChildren: () =>
 			import('./components/about/about.module').then(

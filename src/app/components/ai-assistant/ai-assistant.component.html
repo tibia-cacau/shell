@@ -1,0 +1,184 @@
+<div class="assistant-container">
+	<mat-card class="assistant-card">
+		<mat-card-header>
+			<mat-card-title>
+				<mat-icon>smart_toy</mat-icon>
+				Assistente de IA: calcule seu dano conversando
+			</mat-card-title>
+		</mat-card-header>
+		<mat-card-content>
+			<section>
+				<p>
+					O Tibia Cacau tem um servidor
+					<a
+						href="https://modelcontextprotocol.io"
+						target="_blank"
+						rel="noopener noreferrer"
+						>MCP</a
+					>
+					que você conecta no Claude, no ChatGPT ou em outro app de IA.
+					Aí é só conversar: a IA monta a sua build, lê a sua Wheel of
+					Destiny e calcula o dano com o motor da
+					<a
+						href="https://tibiatools.io/tools/calculator"
+						target="_blank"
+						rel="noopener noreferrer"
+						>calculadora do TibiaTools</a
+					>
+					— os números batem com o site.
+				</p>
+			</section>
+
+			<app-tibia-section
+				title="Endereço do servidor"
+				variant="highlight"
+				icon="🔌"
+			>
+				<div class="copy-row">
+					<code class="server-url">{{ serverUrl }}</code>
+					<button
+						mat-stroked-button
+						type="button"
+						aria-label="Copiar endereço do servidor"
+						[cdkCopyToClipboard]="serverUrl"
+						(cdkCopyToClipboardCopied)="onCopied('url', $event)"
+					>
+						<mat-icon>{{ copiedKey === 'url' ? 'check' : 'content_copy' }}</mat-icon>
+						{{ copiedKey === 'url' ? 'Copiado' : 'Copiar' }}
+					</button>
+				</div>
+				<p class="note">
+					Sem login e sem chave: basta colar o endereço no app.
+				</p>
+			</app-tibia-section>
+
+			<section>
+				<h2>Como conectar</h2>
+				<div class="guides">
+					<article
+						*ngFor="let guide of guides"
+						class="guide"
+						[class.guide--wide]="guide.snippet"
+					>
+						<h3>
+							<span aria-hidden="true">{{ guide.icon }}</span>
+							{{ guide.app }}
+						</h3>
+						<ol>
+							<li *ngFor="let step of guide.steps">{{ step }}</li>
+						</ol>
+						<div
+							*ngIf="guide.snippet"
+							class="snippet"
+						>
+							<pre><code>{{ guide.snippet }}</code></pre>
+							<button
+								mat-icon-button
+								type="button"
+								[attr.aria-label]="'Copiar configuração do ' + guide.app"
+								[cdkCopyToClipboard]="guide.snippet"
+								(cdkCopyToClipboardCopied)="onCopied(guide.id, $event)"
+							>
+								<mat-icon>{{ copiedKey === guide.id ? 'check' : 'content_copy' }}</mat-icon>
+							</button>
+						</div>
+					</article>
+				</div>
+				<p class="note">
+					Os menus dos apps mudam com frequência; se não achar a
+					opção, procure por "conector personalizado" ou "servidor
+					MCP remoto" na ajuda do app.
+				</p>
+			</section>
+
+			<section>
+				<h2>Como usar</h2>
+				<ol class="steps">
+					<li *ngFor="let step of usageSteps">{{ step }}</li>
+				</ol>
+			</section>
+
+			<section>
+				<h2>Perguntas que funcionam bem</h2>
+				<ul class="examples">
+					<li *ngFor="let example of examples">“{{ example }}”</li>
+				</ul>
+			</section>
+
+			<section>
+				<h2>Comandos e ferramentas</h2>
+				<p>
+					Em apps que mostram comandos (digite <code>/</code>), estes
+					atalhos já trazem o roteiro pronto:
+				</p>
+				<dl class="reference">
+					<ng-container *ngFor="let prompt of prompts">
+						<dt><code>{{ prompt.name }}</code></dt>
+						<dd>{{ prompt.description }}</dd>
+					</ng-container>
+				</dl>
+				<p>
+					A IA escolhe sozinha as ferramentas do servidor; você não
+					precisa chamá-las pelo nome:
+				</p>
+				<dl class="reference">
+					<ng-container *ngFor="let tool of tools">
+						<dt><code>{{ tool.name }}</code></dt>
+						<dd>{{ tool.description }}</dd>
+					</ng-container>
+				</dl>
+			</section>
+
+			<app-tibia-section
+				title="Limitações"
+				variant="warning"
+				icon="⚠️"
+			>
+				<ul class="bullets">
+					<li *ngFor="let limitation of limitations">{{ limitation }}</li>
+				</ul>
+			</app-tibia-section>
+
+			<app-tibia-section
+				title="Privacidade"
+				variant="info"
+				icon="🔒"
+			>
+				<ul class="bullets">
+					<li *ngFor="let note of privacyNotes">{{ note }}</li>
+				</ul>
+			</app-tibia-section>
+
+			<section>
+				<h2>Créditos</h2>
+				<p>
+					<strong>Powered by
+						<a
+							href="https://tibiatools.io"
+							target="_blank"
+							rel="noopener noreferrer"
+							>TibiaTools</a
+						>, by Kikaro.</strong
+					>
+					O Tibia Cacau não é afiliado ao TibiaTools nem endossado
+					pelo autor.
+				</p>
+				<ul class="credits">
+					<li *ngFor="let credit of credits">
+						<a
+							[href]="credit.url"
+							target="_blank"
+							rel="noopener noreferrer"
+							>{{ credit.name }}</a
+						>
+						({{ credit.author }}) — {{ credit.role }}
+					</li>
+				</ul>
+				<p class="note">
+					Tibia e todo o conteúdo do jogo são propriedade da CipSoft
+					GmbH.
+				</p>
+			</section>
+		</mat-card-content>
+	</mat-card>
+</div>

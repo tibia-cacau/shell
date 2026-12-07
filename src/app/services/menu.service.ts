@@ -64,6 +64,12 @@ export class MenuService {
 					icon: '🔮',
 					route: '/calculators/charms',
 				},
+				{
+					id: 'stamina-recovery',
+					label: 'Stamina Recovery',
+					icon: '⏳',
+					route: '/calculators/stamina-recovery',
+				},
 			],
 		},
 		{
@@ -103,6 +109,18 @@ export class MenuService {
 			label: 'Lista de Bosses',
 			icon: '💀',
 			route: '/boss-signup',
+		},
+		{
+			id: 'wheel-optimizer',
+			label: 'Wheel of Destiny',
+			icon: '🎡',
+			route: '/wheel-optimizer',
+		},
+		{
+			id: 'ai-assistant',
+			label: 'Assistente de IA (MCP)',
+			icon: '🤖',
+			route: '/ai-assistant',
 		},
 		{
 			id: 'about',

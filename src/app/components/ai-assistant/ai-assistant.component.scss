@@ -1,0 +1,198 @@
+@import '../../../../../../shared-styles/variables';
+
+:host {
+	display: block;
+}
+
+.assistant-container {
+	padding: 20px;
+	max-width: 1000px;
+	margin: 0 auto;
+}
+
+.assistant-card {
+	background: $tibia-gold-light;
+	border: 2px solid $tibia-gold;
+	box-shadow: 0 4px 12px rgba($tibia-brown-dark, 0.3);
+
+	mat-card-header {
+		background: $tibia-gold;
+		padding: 20px;
+	}
+
+	mat-card-title {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		color: $tibia-brown-dark;
+		font-size: 24px;
+		font-weight: bold;
+
+		mat-icon {
+			font-size: 28px;
+			width: 28px;
+			height: 28px;
+		}
+	}
+
+	mat-card-content {
+		padding-top: 20px;
+	}
+}
+
+section,
+app-tibia-section {
+	display: block;
+	margin-bottom: 30px;
+}
+
+h2 {
+	color: $tibia-brown-dark;
+	font-size: 20px;
+	font-weight: bold;
+	margin-bottom: 15px;
+	border-bottom: 2px solid $tibia-gold;
+	padding-bottom: 8px;
+}
+
+h3 {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: $tibia-brown-dark;
+	font-size: 16px;
+	margin: 0 0 8px;
+}
+
+p,
+li,
+dd {
+	color: $tibia-gray;
+	line-height: 1.6;
+}
+
+a {
+	color: $tibia-brown-dark;
+	font-weight: bold;
+	text-decoration: none;
+	border-bottom: 1px dotted $tibia-brown-dark;
+
+	&:hover {
+		color: $tibia-green;
+		border-bottom-color: $tibia-green;
+	}
+}
+
+code {
+	font-family: 'Courier New', monospace;
+	color: $tibia-brown-dark;
+}
+
+.note {
+	font-size: 13px;
+	margin: 8px 0 0;
+}
+
+.copy-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.server-url {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+	padding: 10px 12px;
+	font-size: 16px;
+	font-weight: bold;
+	background: $bg-white;
+	border: 1px solid $tibia-gold;
+	border-radius: 6px;
+}
+
+.guides {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 16px;
+}
+
+.guide {
+	padding: 16px;
+	background: $bg-white;
+	border: 1px solid $tibia-gold;
+	border-radius: 8px;
+
+	ol {
+		margin: 0;
+		padding-left: 20px;
+	}
+}
+
+.guide--wide {
+	grid-column: 1 / -1;
+}
+
+.snippet {
+	display: flex;
+	align-items: flex-start;
+	gap: 4px;
+	margin-top: 12px;
+
+	pre {
+		flex: 1;
+		min-width: 0;
+		margin: 0;
+		padding: 10px;
+		overflow-x: auto;
+		font-size: 13px;
+		background: $bg-gray-light;
+		border-radius: 6px;
+	}
+}
+
+.steps {
+	padding-left: 20px;
+
+	li {
+		margin-bottom: 8px;
+	}
+}
+
+.examples,
+.credits {
+	padding-left: 20px;
+
+	li {
+		margin-bottom: 6px;
+	}
+}
+
+.examples li {
+	font-style: italic;
+}
+
+.bullets {
+	margin: 0;
+	padding-left: 20px;
+}
+
+.reference {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 6px 16px;
+	margin: 0 0 16px;
+
+	dd {
+		margin: 0;
+	}
+
+	@media (max-width: 600px) {
+		grid-template-columns: 1fr;
+
+		dd {
+			margin-bottom: 8px;
+		}
+	}
+}
